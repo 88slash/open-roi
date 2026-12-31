@@ -397,6 +397,8 @@ export type GlassEngine = {
   prepare: (parts?: readonly GlassPart[], later?: boolean) => void
   /** Schedule a frame (call after changing state the springs read). */
   wake: () => void
+  /** Synchronously invalidate and render one frame (used inside View Transitions). */
+  flush: () => void
   /**
    * Hands the engine a motion that resizes or moves glass from outside it (a spring on a host's
    * height, written to the DOM). `step` is called at the start of every frame, before any glass
@@ -5182,6 +5184,15 @@ function createEngine(): GlassEngine | null {
       gl.deleteTexture(p.front.tex)
     },
     wake,
+    flush: () => {
+      if (dead) return
+      for (const v of views) v.dirty = true
+      if (raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+      frame(performance.now())
+    },
     light: (v, how) => {
       // (Not asked whether it takes presses: a button that has just finished its action takes none, and is the one this is for.)
       if (v.button === true || how?.press) flash(v, undefined, undefined, undefined, how?.on, how?.press === true && v.button !== true, how?.brief)

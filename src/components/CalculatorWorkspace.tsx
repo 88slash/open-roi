@@ -16,7 +16,7 @@ import {
   SlidersHorizontal,
   Sun,
 } from 'lucide-react'
-import type { ThemeMode } from '../App'
+import type { ThemeMode, ThemeToggleHandler } from '../App'
 import { AdvancedCustomizer } from './AdvancedCustomizer'
 import { BrandLogo } from './BrandLogo'
 import { CashflowChart } from './CashflowChart'
@@ -131,7 +131,7 @@ function cloneScenario(tpl: IndustryTemplate): RoiScenarioInput {
 
 interface CalculatorWorkspaceProps {
   theme: ThemeMode
-  onToggleTheme: () => void
+  onToggleTheme: ThemeToggleHandler
   initialTemplateId?: string
   initialCurrency?: CurrencyCode
   onBackToLanding: () => void

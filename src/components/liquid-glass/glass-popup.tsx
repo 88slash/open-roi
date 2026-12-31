@@ -950,7 +950,7 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
           const carried = rides && page.scrolled
           page.scrolled = false
           let same = false
-          const again = !!page.ctx && (page.stale || (key !== page.key && !rides) || (!moving && aged && !carried))
+          const again = !!page.ctx && (page.stale || recoloured || (key !== page.key && !rides) || (!moving && aged && !carried))
           clearTimeout(page.timer)
           page.timer = 0
           if (carried && aged && !again && !moving) {
@@ -1337,7 +1337,10 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
         return stepSwell(dt, snap) || morphing
       },
       lens: (refresh) => {
-        if (refresh) readColours()
+        if (refresh) {
+          readColours()
+          page.stale = true
+        }
         const s = shape()
         if (!s) return null
         carry(s)
@@ -1574,7 +1577,10 @@ function createMorph(matchWidth: boolean, opening: GlassPopupOpening, from: Glas
       choices: grows,
       step: () => moving,
       lens: (refresh) => {
-        if (refresh) readColours()
+        if (refresh) {
+          readColours()
+          page.stale = true
+        }
         const s = shape()
         if (!s?.c || (s.t < 0.004 && !isOpen())) {
           panelDrawn = false
