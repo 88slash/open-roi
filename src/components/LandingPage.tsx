@@ -23,6 +23,7 @@ import { formatCurrency, formatNumber, formatPercent } from '../utils/format'
 import { BrandLogo } from './BrandLogo'
 import { GitHubStarButton } from './GitHubStarButton'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { SiteFooter } from './SiteFooter'
 import {
   GlassButton,
   GlassCard,
@@ -309,8 +310,9 @@ export function LandingPage({
         </div>
       </header>
 
-      {/* 贯穿全页的精密建筑外框线骨架 */}
-      <div className="mx-auto max-w-[1160px] border-x border-black/[0.07] dark:border-white/[0.07]">
+      {/* 贯穿全页的精密建筑外框线骨架（底部大圆角覆压暗房式页脚） */}
+      <div className="relative z-10 rounded-b-[32px] border-b border-black/[0.08] bg-white shadow-[0_18px_40px_rgba(0,0,0,0.04)] dark:border-white/[0.09] dark:bg-black dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)] sm:rounded-b-[44px]">
+        <div className="mx-auto max-w-[1160px] border-x border-black/[0.07] dark:border-white/[0.07]">
         {/* ================= 第一幕：电影级极简留白首屏 ================= */}
         <section
           id="top"
@@ -715,20 +717,14 @@ export function LandingPage({
             </div>
           </div>
         </section>
+        </div>
       </div>
 
-      {/* 极细单行页脚 */}
-      <footer className="border-t border-black/[0.07] py-8 dark:border-white/[0.07]">
-        <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-5 text-[12px] text-neutral-400 dark:text-white/35 sm:px-8">
-          <span className="inline-flex items-center gap-2 font-medium text-neutral-700 dark:text-white/60">
-            <BrandLogo size={18} />
-            <span>
-              {meta.brandName.includes('ROI') ? meta.brandName : `${meta.brandName} · OpenROI`}
-            </span>
-          </span>
-          <span>{lp.footerTagline}</span>
-        </div>
-      </footer>
+      {/* BareFilm 启发式三段建筑页脚：圆角衔接 + 三栏索引 + 巨型可交互 OpenROI 字标 */}
+      <SiteFooter
+        onLaunch={onLaunch}
+        onSelectSection={handleSelectSection}
+      />
     </div>
   )
 }
