@@ -9,7 +9,7 @@ import {
   Moon,
   Sun,
 } from 'lucide-react'
-import type { ThemeMode } from '../App'
+import type { ThemeMode, ThemeToggleHandler } from '../App'
 import { CURRENCIES, type CurrencyCode } from '../data/currencies'
 import {
   BUILTIN_TEMPLATES,
@@ -41,7 +41,7 @@ const LANDING_SECTIONS: readonly LandingSectionId[] = [
 
 interface LandingPageProps {
   theme: ThemeMode
-  onToggleTheme: () => void
+  onToggleTheme: ThemeToggleHandler
   onLaunch: (options?: { templateId?: string; currencyCode?: CurrencyCode }) => void
 }
 
@@ -295,15 +295,16 @@ export function LandingPage({
               )}
             </GlassButton>
             <GitHubStarButton />
-            <GlassButton
-              size="sm"
-              onClick={() => onLaunch()}
-              icon={<ArrowRight className="h-3.5 w-3.5" />}
-              iconPosition="end"
-              className="hidden sm:inline-flex"
-            >
-              {lp.openCalculator}
-            </GlassButton>
+            <span className="hidden sm:inline-flex">
+              <GlassButton
+                size="sm"
+                onClick={() => onLaunch()}
+                icon={<ArrowRight className="h-3.5 w-3.5" />}
+                iconPosition="end"
+              >
+                {lp.openCalculator}
+              </GlassButton>
+            </span>
           </div>
         </div>
       </header>
