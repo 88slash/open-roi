@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" class="dark" data-theme="dark" style="color-scheme: dark;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>算清 OpenROI · 免费开源创业回本与 ROI 计算器（54 套行业模型）</title>
+    <meta
+      name="description"
+      content="算清 OpenROI 是一款免费开源、纯本地运行的创业回本与 ROI 计算器。内置 54 套行业模板、12 国货币与 24 种语言，拖动 5 个滑块即可逐月精算回本周期、保底准备金、盈亏平衡点与真实资金 ROI。"
+    />
+    <meta
+      name="keywords"
+      content="ROI计算器,创业回本计算器,盈亏平衡计算器,开店回本测算,保底准备金,现金流模拟,OpenROI,算清,startup ROI calculator,payback period calculator,break-even calculator"
+    />
+    <meta name="author" content="OpenROI" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/brand-logo.jpg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="算清 OpenROI" />
+    <meta property="og:title" content="算清 OpenROI · 免费开源创业回本与 ROI 计算器" />
+    <meta
+      property="og:description"
+      content="只调 5 个滑块，30 秒算出回本时间、保底准备金与真实资金 ROI。内置 54 套行业模型、12 国货币、24 种语言，纯本地零上传。"
+    />
+    <meta property="og:image" content="/brand-logo.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="算清 OpenROI · Startup ROI & Payback Calculator" />
+    <meta
+      name="twitter:description"
+      content="Free, open-source, local-first ROI & break-even calculator with 54 industry models, 12 currencies, and 24 languages."
+    />
+    <meta name="twitter:image" content="/brand-logo.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "算清 OpenROI",
+        "alternateName": "OpenROI",
+        "description": "Free, open-source, local-first startup ROI, payback period, and break-even cash flow calculator with 54 industry templates, 12 currencies, and 24 languages.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "isAccessibleForFree": true,
+        "codeRepository": "https://github.com/88slash/open-roi"
+      }
+    </script>
+
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('glass-roi-theme-v1')
+          var theme = saved ? JSON.parse(saved) : 'dark'
+          var isDark = theme !== 'light'
+          var root = document.documentElement
+          root.classList.toggle('dark', isDark)
+          root.setAttribute('data-theme', isDark ? 'dark' : 'light')
+          root.style.colorScheme = isDark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

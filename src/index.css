@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #ffffff;
+    --app-panel: #fafafa;
+    --app-panel-elevated: #f4f4f5;
+    --app-cell-bg: rgba(0, 0, 0, 0.025);
+    --app-border: rgba(0, 0, 0, 0.085);
+    --app-border-strong: rgba(0, 0, 0, 0.16);
+    --app-text: rgba(9, 9, 11, 0.94);
+    --app-text-secondary: rgba(9, 9, 11, 0.58);
+    --app-text-tertiary: rgba(9, 9, 11, 0.42);
+    --app-grid-line: rgba(0, 0, 0, 0.042);
+    --app-hairline: rgba(0, 0, 0, 0.12);
+    --app-scroll-thumb: rgba(0, 0, 0, 0.18);
+    --app-scroll-thumb-hover: rgba(0, 0, 0, 0.32);
+  }
+
+  .dark,
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #000000;
+    --app-panel: #09090b;
+    --app-panel-elevated: #111115;
+    --app-cell-bg: rgba(255, 255, 255, 0.032);
+    --app-border: rgba(255, 255, 255, 0.085);
+    --app-border-strong: rgba(255, 255, 255, 0.16);
+    --app-text: rgba(255, 255, 255, 0.95);
+    --app-text-secondary: rgba(255, 255, 255, 0.58);
+    --app-text-tertiary: rgba(255, 255, 255, 0.38);
+    --app-grid-line: rgba(255, 255, 255, 0.032);
+    --app-hairline: rgba(255, 255, 255, 0.14);
+    --app-scroll-thumb: rgba(255, 255, 255, 0.16);
+    --app-scroll-thumb-hover: rgba(255, 255, 255, 0.28);
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      'SF Pro Display',
+      'SF Pro Text',
+      'PingFang SC',
+      'Hiragino Sans GB',
+      'Microsoft YaHei',
+      system-ui,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+}
+
+/* 静态精密建筑微网格（零动画、零 GPU 空转，自动适配瓷白亮色与纯黑暗色） */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, var(--app-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--app-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 建筑感极细水平分割线 */
+.hairline-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--app-hairline) 18%,
+    var(--app-hairline) 82%,
+    transparent 100%
+  );
+}
+
+/* 双主题克制精密容器 */
+.obsidian-frame {
+  background-color: var(--app-panel);
+  border: 1px solid var(--app-border);
+}
+
+.obsidian-cell {
+  background-color: var(--app-cell-bg);
+  border: 1px solid var(--app-border);
+}
+
+/* 等宽对齐财务数字 */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* 极细双主题滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--app-scroll-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-scroll-thumb-hover);
+}
+
+/* 隐藏数字输入框默认上下箭头 */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
