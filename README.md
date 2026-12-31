@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/brand-logo.jpg" width="96" alt="算清 OpenROI Logo" style="border-radius: 22px;" />
+  <img src="./public/brand-logo.png" width="96" alt="算清 OpenROI Logo" />
 
   <h1>算清 · OpenROI</h1>
 

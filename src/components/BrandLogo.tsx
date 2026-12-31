@@ -3,7 +3,7 @@ interface BrandLogoProps {
   className?: string
 }
 
-/** 算清 / OpenROI 极简几何标志：零轴盈亏平衡线 + 回本 J 曲线 + 翠绿回本拐点 */
+/** 算清 / OpenROI 极简品牌标志：黑色圆角方框 + 开口圆环 + 薄荷绿圆点 */
 export function BrandLogo({ size = 26, className = '' }: BrandLogoProps) {
   return (
     <svg
@@ -15,28 +15,22 @@ export function BrandLogo({ size = 26, className = '' }: BrandLogoProps) {
       className={`shrink-0 ${className}`}
     >
       <rect
-        width="32"
-        height="32"
-        rx="8.5"
-        className="fill-neutral-950 dark:fill-white"
-      />
-      <line
-        x1="6"
-        y1="16"
-        x2="26"
-        y2="16"
-        strokeWidth="1.25"
-        strokeLinecap="round"
-        className="stroke-white/35 dark:stroke-black/28"
+        x="0.5"
+        y="0.5"
+        width="31"
+        height="31"
+        rx="6.9"
+        fill="#000000"
+        className="stroke-transparent dark:stroke-white/20"
+        strokeWidth="1"
       />
       <path
-        d="M7.2 22.8C14.4 22.8 18.4 19.8 20.2 16C21.4 13.4 22.4 10.8 23.0 8.5"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-        className="stroke-white dark:stroke-neutral-950"
+        d="M19.17 25.00A9.54 9.54 0 1 1 25.00 19.17"
+        stroke="#FFFFFF"
+        strokeWidth="3.45"
+        strokeLinecap="butt"
       />
-      <circle cx="20.2" cy="16" r="4.0" fill="#10B981" fillOpacity="0.28" />
-      <circle cx="20.2" cy="16" r="2.1" fill="#10B981" />
+      <circle cx="22.68" cy="22.68" r="2.79" fill="#9DF5C5" />
     </svg>
   )
 }
